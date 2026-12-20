@@ -1,0 +1,8 @@
+{
+  "name": "adamjenkins/moodle-theme_boost_union",
+  "description": "Boost Union theme for Moodle, packaged for Composer from upstream releases",
+  "type": "moodle-theme",
+  "license": "GPL-3.0-or-later",
+  "require": { "moodle/composer-installer": "*" },
+  "extra": { "installer-name": "boost_union" }
+}

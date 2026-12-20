@@ -1,0 +1,90 @@
+# Mirror upstream releases as Composer tags.
+#
+# Copyright (C) 2026 Adam Jenkins <adam@wisecat.net>
+# SPDX-License-Identifier: GPL-3.0-or-later
+#
+# Goes in your fork as .github/workflows/mirror-composer-tags.yml, next to a
+# composer-template.json in the fork's root. For each upstream tag that matches
+# one of TAG_PATTERNS and isn't on the fork yet, it checks out that exact
+# release, adds the template as composer.json, and pushes a tag Composer can
+# read. It only ever adds tags; it never moves or deletes one.
+#
+# Token: the built-in GITHUB_TOKEN can't push commits that change files under
+# .github/workflows/, and old upstream releases do (their workflows differ from
+# the fork's). So it uses MIRROR_TOKEN: a fine-grained personal access token
+# limited to the fork, with Contents and Workflows set to read and write.
+#   gh secret set MIRROR_TOKEN --repo you/your-fork
+#
+# Tag patterns (TAG_PATTERNS, space-separated, tried in order):
+#   rtag   v5.3-r6 -> 5.3.6     (Boost Union style; the leading v is optional)
+#   plain  1.2.3 or v1.2.3 copied as they are
+# To add a pattern, add a branch to the "case" in the script below that sets
+# "new" to the tag to push (or leaves it empty to skip), and name it here.
+
+name: Mirror upstream releases as Composer tags
+
+on:
+  schedule:
+    - cron: '17 3 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+env:
+  UPSTREAM: https://github.com/OWNER/REPO.git
+  TAG_PATTERNS: rtag plain
+  TEMPLATE: composer-template.json
+
+jobs:
+  mirror:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          fetch-depth: 0
+          token: ${{ secrets.MIRROR_TOKEN }}
+
+      - name: Mirror tags
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          template="$RUNNER_TEMP/composer.json"
+          cp "$TEMPLATE" "$template"
+          git fetch --no-tags "$UPSTREAM" '+refs/tags/*:refs/upstream/*'
+          existing=$(git ls-remote --tags origin | awk '{print $2}' \
+                     | sed 's#^refs/tags/##; s#\^{}$##' | sort -u)
+          for ref in $(git for-each-ref --format='%(refname:strip=2)' refs/upstream); do
+            new=""
+            for pattern in $TAG_PATTERNS; do
+              case "$pattern" in
+                rtag)
+                  if [[ "$ref" =~ ^v?([0-9]+)\.([0-9]+)-r([0-9]+)$ ]]; then
+                    new="${BASH_REMATCH[1]}.${BASH_REMATCH[2]}.${BASH_REMATCH[3]}"
+                  fi ;;
+                plain)
+                  if [[ "$ref" =~ ^v?[0-9]+\.[0-9]+\.[0-9]+$ ]]; then
+                    new="$ref"
+                  fi ;;
+                *)
+                  echo "Unknown pattern '$pattern' in TAG_PATTERNS" >&2
+                  exit 1 ;;
+              esac
+              [[ -n "$new" ]] && break
+            done
+            if [[ -z "$new" ]]; then
+              continue
+            fi
+            if grep -qxF "$new" <<<"$existing"; then
+              continue
+            fi
+            git checkout -q --detach "refs/upstream/$ref"
+            cp "$template" composer.json
+            git add composer.json
+            git commit -q -m "Add composer.json for upstream $ref"
+            git tag "$new"
+            git push -q origin "refs/tags/$new"
+            existing+=$'\n'"$new"
+            echo "Tagged $new from upstream $ref"
+          done

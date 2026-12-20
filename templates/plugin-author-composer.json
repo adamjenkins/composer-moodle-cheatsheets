@@ -1,0 +1,10 @@
+{
+  "name": "yourname/moodle-local_example",
+  "description": "One line saying what the plugin does.",
+  "type": "moodle-local",
+  "license": "GPL-3.0-or-later",
+  "require": {
+    "moodle/composer-installer": "*",
+    "moodle/moodle": ">=5.2 <5.4"
+  }
+}

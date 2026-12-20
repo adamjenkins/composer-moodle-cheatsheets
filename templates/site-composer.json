@@ -1,0 +1,40 @@
+{
+  "name": "example/moodle-site",
+  "description": "A Moodle 5.3 site built from moodle/seed",
+  "type": "project",
+  "require": {
+    "moodle/composer-installer": "*",
+    "moodle/moodle-composer-scaffold": "*",
+    "moodle/moodle": "~5.3.0",
+    "adamjenkins/moodle-mod_rememberme": "*",
+    "adamjenkins/moodle-theme_boost_union": "~5.3.0",
+    "adamjenkins/moodle-local_scribbles": ">=0.1.0"
+  },
+  "repositories": {
+    "local": {
+      "type": "path",
+      "url": "local-plugins/*",
+      "options": {
+        "symlink": false
+      }
+    },
+    "boost_union": {
+      "type": "vcs",
+      "url": "https://github.com/adamjenkins/moodle-theme_boost_union"
+    },
+    "moodle": {
+      "type": "composer",
+      "url": "https://moodle.org"
+    }
+  },
+  "config": {
+    "allow-plugins": {
+      "moodle/composer-installer": true,
+      "moodle/moodle-composer-scaffold": true
+    },
+    "audit": {
+      "block-insecure": false
+    },
+    "classmap-authoritative": true
+  }
+}
