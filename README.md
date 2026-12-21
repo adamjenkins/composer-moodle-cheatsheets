@@ -7,7 +7,7 @@ command here was tested by hand on a Moodle 5.3 site.
 
 The video series:
 
-1. Moodle as a Composer project (link coming soon)
+1. [Moodle as a Composer project](https://www.youtube.com/watch?v=xVl7-xCIDjo)
 2. Installing plugins from Packagist, moodle.org and CAMP (link coming soon)
 3. Plugins that aren't packaged: vcs, local-plugins, the Boost Union fork (link coming soon)
 4. Migrating an existing site (link coming soon)
@@ -35,7 +35,7 @@ Example files are in [`templates/`](templates/).
 
 ## The layout
 
-*Video 1.*
+*[Video 1](https://www.youtube.com/watch?v=xVl7-xCIDjo).*
 
 ```
 /srv/lms/
@@ -55,7 +55,7 @@ database, and the site is back. Example: [`templates/site-composer.json`](templa
 
 ## Commands
 
-*Video 1.*
+*[Video 1](https://www.youtube.com/watch?v=xVl7-xCIDjo).*
 
 | Command | What it does | When |
 |---|---|---|
@@ -96,7 +96,7 @@ latest stable and writes a caret constraint.
 
 ## The flag rules
 
-*Video 1.*
+*[Video 1](https://www.youtube.com/watch?v=xVl7-xCIDjo).*
 
 - `--no-dev` on `install` and `update`; on `require` and `remove` it is `--update-no-dev`.
 - `--classmap-authoritative` on all of them.
@@ -200,7 +200,7 @@ composer require "adamjenkins/moodle-local_scribbles:>=0.1.0" --update-no-dev --
 
 ## After any core change
 
-*Video 1.*
+*[Video 1](https://www.youtube.com/watch?v=xVl7-xCIDjo).*
 
 **Best practice: update core on its own first, then install.**
 
@@ -250,7 +250,7 @@ above from step 1 with `composer install`.
 
 ## Known issue: plugins landing outside public/
 
-*Video 1.*
+*[Video 1](https://www.youtube.com/watch?v=xVl7-xCIDjo).*
 
 Composer unpacks packages in parallel, and core is the biggest, so it lands
 last. Plugins placed before core arrives can be wiped, or land in the old

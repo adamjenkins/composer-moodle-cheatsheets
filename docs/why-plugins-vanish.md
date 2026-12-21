@@ -1,6 +1,6 @@
 # Why plugins vanish
 
-*Goes with video 1: Moodle as a Composer project.*
+*Goes with video 1: [Moodle as a Composer project](https://www.youtube.com/watch?v=xVl7-xCIDjo).*
 
 ## What happens
 
